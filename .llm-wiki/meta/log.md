@@ -8,3 +8,6 @@
 ## [2026-12-07T08:12:23.032Z] ensure_page
 - page_type: "synthesis", title: "Extension surface survey for pi-script-tool (pi 1.8.0)", path: "syntheses/extension-surface-survey-for-pi-script-tool-pi-180"
 
+## [2026-12-07T09:25:12.921Z] retro
+- slug: "pi-extension-tool-registration-timing", title: "pi tool registration must wait for session_start", category: "architecture"
+

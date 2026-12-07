@@ -1,7 +1,16 @@
 {
   "version": "1.0",
-  "last_updated": "2026-12-07T08:37:43.838Z",
+  "last_updated": "2026-12-07T09:25:12.928Z",
   "pages": {
+    "sources/pi-extension-tool-registration-timing": {
+      "type": "source",
+      "title": "pi tool registration must wait for session_start",
+      "category": "architecture",
+      "status": "insight",
+      "slug": "pi-extension-tool-registration-timing",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
     "syntheses/extension-surface-survey-for-pi-module-tools-pi-180": {
       "type": "synthesis",
       "title": "Extension surface survey for pi-module-tools (pi 1.8.0)",
