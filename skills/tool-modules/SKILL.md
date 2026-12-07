@@ -1,6 +1,6 @@
 ---
 name: tool-modules
-description: Write a pi tool as a TypeScript file — the contract, both module-tools directories, the naming rule, and how to check that it loaded. Use when the user asks for a new tool, a reusable helper the model should call, or when a `.tool.ts` module is skipped and needs fixing.
+description: Write a pi tool as a TypeScript file — the contract, both module-tools directories, the naming rule, the editor tsconfig, and how to check that it loaded. Use when the user asks for a new tool, a reusable helper the model should call, when a `.tool.ts` module is skipped and needs fixing, or when an editor reports TS2307 on pi-module-tools/types.
 ---
 
 # Tool modules
@@ -73,6 +73,15 @@ skipped, replaced, or refused. `/module-tools check` re-scans without restarting
 which is what to run after editing a module. `/module-tools types` writes the
 `tsconfig.json` that lets an editor resolve `pi-module-tools/types`; the plugin
 writes the same file on its own when a session starts.
+
+## When the editor complains
+
+`Cannot find module 'pi-module-tools/types'` plus `implicitly has an 'any' type`
+means the module's directory has no `tsconfig.json` yet. Run
+`/module-tools types`, then restart the editor's TypeScript server (in VS Code:
+`TypeScript: Restart TS Server`). The file it writes is never an absolute path:
+`~/.pi/agent` is synced between machines, so the mapping is relative to the
+directory and holds on Linux too.
 
 ## Result shapes
 
