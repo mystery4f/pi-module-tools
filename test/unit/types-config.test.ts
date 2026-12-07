@@ -8,23 +8,40 @@ const CONTRACT = "C:/plugins/pi-module-tools/src/tool-module.ts";
 
 describe("typeConfigFor", () => {
   it("points the subpath at the contract and covers module files only", () => {
-    const config = typeConfigFor(CONTRACT) as {
+    const config = typeConfigFor("C:/modules", CONTRACT) as {
       compilerOptions: { paths: Record<string, string[]> };
       include: string[];
     };
-    expect(config.compilerOptions.paths["pi-module-tools/types"]).toEqual([CONTRACT]);
+    expect(config.compilerOptions.paths["pi-module-tools/types"]).toEqual([
+      "../plugins/pi-module-tools/src/tool-module.ts",
+    ]);
     expect(config.include).toEqual(["**/*.tool.ts"]);
   });
 });
 
 describe("ensureTypeConfig", () => {
+  it("writes a path relative to the module-tools directory, not an absolute one", () => {
+    const dir = createScratch();
+    try {
+      const result = ensureTypeConfig(dir.root, join(dir.root, "plugin/src/tool-module.ts"));
+      const written = JSON.parse(readFileSync(result.path, "utf8")) as {
+        compilerOptions: { paths: Record<string, string[]> };
+      };
+      expect(written.compilerOptions.paths["pi-module-tools/types"]).toEqual([
+        "plugin/src/tool-module.ts",
+      ]);
+    } finally {
+      dir.dispose();
+    }
+  });
+
   it("writes the file into an existing directory", () => {
     const dir = createScratch();
     try {
       const result = ensureTypeConfig(dir.root, CONTRACT);
       expect(result.state).toBe("written");
       const written = JSON.parse(readFileSync(result.path, "utf8")) as Record<string, unknown>;
-      expect(written).toEqual(typeConfigFor(CONTRACT));
+      expect(written).toEqual(typeConfigFor(dir.root, CONTRACT));
     } finally {
       dir.dispose();
     }

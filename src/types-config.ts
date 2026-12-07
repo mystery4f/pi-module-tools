@@ -11,7 +11,7 @@
  */
 
 import { existsSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join, relative } from "node:path";
 
 /** What happened to one directory's tsconfig. */
 export interface TypeConfigResult {
@@ -26,13 +26,16 @@ export const TYPE_CONFIG_FILE = "tsconfig.json";
 /**
  * The tsconfig body.
  *
- * `paths` needs the contract's absolute path: a module-tools directory has no
- * `node_modules` to hold a relative one, and the plugin's install location is
- * the only place the contract is guaranteed to be.
+ * `paths` names the contract relative to the directory holding the tsconfig:
+ * `~/.pi/agent` is synced between machines, so an absolute path written on
+ * Windows would be wrong on the next machine that opens the same file. When the
+ * two live on different drives (Windows), no relative path exists and the
+ * absolute one is the only option.
  *
+ * @param dir the module-tools directory the tsconfig will sit in
  * @param contractPath absolute path of the plugin's `tool-module.ts`
  */
-export function typeConfigFor(contractPath: string): Record<string, unknown> {
+export function typeConfigFor(dir: string, contractPath: string): Record<string, unknown> {
   return {
     $schema: "https://json.schemastore.org/tsconfig",
     compilerOptions: {
@@ -41,7 +44,7 @@ export function typeConfigFor(contractPath: string): Record<string, unknown> {
       module: "nodenext",
       moduleResolution: "nodenext",
       skipLibCheck: true,
-      paths: { "pi-module-tools/types": [contractPath] },
+      paths: { "pi-module-tools/types": [portablePath(dir, contractPath)] },
     },
     include: ["**/*.tool.ts"],
   };
@@ -56,6 +59,12 @@ function isFile(path: string): boolean {
   }
 }
 
+/** Forward slashes and no absolute prefix when both paths share a root. */
+function portablePath(dir: string, target: string): string {
+  const rel = relative(dir, target);
+  return isAbsolute(rel) ? target : rel.split("\\").join("/");
+}
+
 /**
  * Write the tsconfig into a module-tools directory when it has none.
  *
@@ -68,7 +77,7 @@ export function ensureTypeConfig(dir: string, contractPath: string): TypeConfigR
   if (!existsSync(dir)) return { dir, path, state: "absent" };
   if (isFile(path)) return { dir, path, state: "present" };
   try {
-    writeFileSync(path, `${JSON.stringify(typeConfigFor(contractPath), null, 2)}\n`, "utf8");
+    writeFileSync(path, `${JSON.stringify(typeConfigFor(dir, contractPath), null, 2)}\n`, "utf8");
     return { dir, path, state: "written" };
   } catch {
     return { dir, path, state: "failed" };

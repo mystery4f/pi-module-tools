@@ -18,7 +18,7 @@ directory that exists and has none:
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "skipLibCheck": true,
-    "paths": { "pi-module-tools/types": ["<plugin>/src/tool-module.ts"] }
+    "paths": { "pi-module-tools/types": ["../git/github.com/<owner>/<repo>/src/tool-module.ts"] }
   },
   "include": ["**/*.tool.ts"]
 }
@@ -37,6 +37,20 @@ directory that exists and has none:
 - Measured before choosing: a bare tsconfig with that mapping in a directory
   holding one module makes `tsc -p .` exit 0, and the same file without it fails
   with `TS2307` and two `TS7006`s — the exact pair the user saw.
+
+## The path is relative, not absolute
+
+`~/.pi/agent` is synced between machines. An absolute Windows path written into
+that tree would be wrong the moment the Linux machine opened the same file, and
+the plugin's own location — `<home>/.pi/agent/git/<host>/<owner>/<repo>` or
+`<home>/.pi/agent/npm/node_modules/<pkg>` — is the same relative distance from
+`<home>/.pi/agent/module-tools` on every machine. So the value is
+`path.relative(dir, contract)` with forward slashes, and an absolute path only
+when the two sit on different drives, where no relative path exists.
+
+A network share (UNC or NFS) would also resolve, but only while it is mounted and
+reachable: a tsconfig that breaks when the network is down is worse than one that
+needs no network at all.
 
 ## Never overwrite, never create
 
