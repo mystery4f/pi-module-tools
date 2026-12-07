@@ -11,7 +11,7 @@ the same tool name:
 - what happens when project and global scope disagree
 - what happens when one candidate is broken
 
-The modules root holds nothing but tool modules, so the suffix is not load-bearing
+The module-tools directory holds nothing but tool modules, so the suffix is not
 for the default layout. It is the rule that survives hand editing: a file named
 `*.tool.ts` states what it is, and a `.ts` helper dropped in for some other reason
 stays out of the tool list. Separately, a scanner that throws on the first bad
@@ -19,7 +19,7 @@ file turns one typo into a session with no tools at all.
 
 ## Decision
 
-Candidates are files matching `**/*.tool.ts` under each modules root, recursively.
+Candidates are files matching `**/*.tool.ts` under each module-tools directory,
 Nothing else in those directories is read.
 
 Precedence, in order:

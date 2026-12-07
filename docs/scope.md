@@ -1,11 +1,11 @@
 # Scope
 
-`pi-module-tools` turns `.tool.ts` files in a modules root into tools the
+`pi-module-tools` turns `.tool.ts` files in a module-tools directory into tools the
 model can call, and ships a skill that teaches the model to write them.
 
 The problem it solves: a shell script needs a hand-written tool wrapper before
 the model can use it, and the wrapper drifts from the script. Here the script is
-the wrapper. Drop a file in the modules root, the next session has the tool.
+the wrapper. Drop a file in a module-tools directory, the next session has the tool.
 
 ## The contract
 
@@ -37,7 +37,7 @@ the tool result unchanged.
 
 | Item | Why it earns the first release |
 |---|---|
-| Scan both modules roots for `**/*.tool.ts` | This is the whole product: file in, tool out |
+| Scan both module-tools directories for `**/*.tool.ts` | This is the whole product: file in, tool out |
 | Validate and skip bad modules, reporting file and field | A scanner that dies on one typo is unusable |
 | Project over global on a name collision, with a notice | Two roots only make sense with a stated rule |
 | `/module-tools` command: `list`, `check`, `reload` | The only way to see what loaded without restarting |
@@ -61,14 +61,14 @@ the tool result unchanged.
 | Shell helper wrapping via a sidecar declaration | Three or more existing `.sh` files need wrapping, and the contract is written |
 | A watchdog around `execute` | A real hang is reported |
 | `outputSchema` / `structuredContent` for codemode interop | A module needs to be called from a `codemode` script |
-| Watching the modules roots | Users report the reload cost as a problem in practice |
+| Watching the module-tools directories | Users report the reload cost as a problem in practice |
 
 ## Acceptance lines
 
 Each line is behaviour plus the proof that proves it. Phase 6 verifies these and
 nothing else.
 
-- A valid module in the global modules root appears as a callable tool in a new
+- A valid module in the global module-tools directory appears as a callable tool in a new
   session — `test/integration/session.test.ts`
 - A project module with a global module's name is the one that registers, and the
   notice names both files — `test/integration/scope.test.ts`

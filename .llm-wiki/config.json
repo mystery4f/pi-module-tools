@@ -1,7 +1,7 @@
 {
-  "name": "pi-module-tools — pi 插件：扫描 agent/scripts 下的 .tool.ts 脚本，按统一的 TypeScript 接口注册成 LLM 工具",
+  "name": "pi-module-tools — pi 插件：扫描全局与项目 module-tools/ 目录下的 .tool.ts 模块，按统一的 TypeScript 接口注册成 LLM 工具",
   "mode": "personal",
-  "topic": "pi-module-tools — pi 插件：扫描 agent/scripts 下的 .tool.ts 脚本，按统一的 TypeScript 接口注册成 LLM 工具",
+  "topic": "pi-module-tools — pi 插件：扫描全局与项目 module-tools/ 目录下的 .tool.ts 模块，按统一的 TypeScript 接口注册成 LLM 工具",
   "created": "2026-12-07",
   "version": "1.0",
   "vault_id": "92c40dfd-fa4a-4487-9df9-777e80f6ca39",

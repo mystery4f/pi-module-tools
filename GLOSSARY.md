@@ -18,13 +18,13 @@ directory, so "script" here never has to mean two things.
 A `.sh` / `.ps1` file that a person or a skill runs by hand. The plugin never
 loads one. Wrapping shell helpers is a deferred feature, not a tool module.
 
-## Modules root
+## Module-tools directory
 
 A directory scanned for tool modules. Two exist, one per
 [scope](#global-scope--project-scope):
 
-- global modules root — `~/.pi/agent/modules/`
-- project modules root — `<project>/.pi/modules/`
+- global directory — `~/.pi/agent/module-tools/`
+- project directory — `<project>/.pi/module-tools/`
 
 The plugin scans recursively; every file matching `**/*.tool.ts` under a root is
 a candidate.
@@ -34,8 +34,8 @@ _Not_: "tools directory" (that names the output, not the files) or "scripts dir"
 
 ## Global scope / Project scope
 
-Which modules root a tool module came from. Project scope is the current working
-directory's root, so it changes when the session changes directory.
+Which module-tools directory a tool module came from. Project scope is the
+current working directory's root, so it changes when the session changes directory.
 
 ## Tool definition
 
@@ -78,6 +78,6 @@ The rule deciding which module wins when two declare the same name:
 
 ## Check
 
-Re-scan every modules root, validate each candidate, register the good ones, and
-report per file what was loaded and what was skipped with its reason. The
-`/module-tools check` command runs it without a restart.
+Re-scan every module-tools directory, validate each candidate, register the good
+ones, and report per file what was loaded and what was skipped with its reason.
+The `/module-tools check` command runs it without a restart.

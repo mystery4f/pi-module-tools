@@ -4,8 +4,8 @@ Status: accepted, 2026-12-07
 
 ## Context
 
-Tool modules live in `~/.pi/agent/modules/` and in a project's `.pi/modules/`. A
-project may be any language, with no `node_modules` of
+Tool modules live in `~/.pi/agent/module-tools/` and in a project's
+`.pi/module-tools/`. A project may be any language, with no `node_modules` of
 its own and no relation to this plugin's package. Whatever a module imports, the
 loader has to resolve in that project's directory tree; anything that cannot be
 resolved fails at import time, before a single field is validated.
