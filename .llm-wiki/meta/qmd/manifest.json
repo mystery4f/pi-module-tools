@@ -2,11 +2,11 @@
   "version": 1,
   "vaultId": "92c40dfd-fa4a-4487-9df9-777e80f6ca39",
   "entries": {
-    "documents/canonical/syntheses/extension-surface-survey-for-pi-script-tool-pi-180.md": {
-      "sourcePath": "C:\\Users\\Administrator\\.pi\\agent\\git\\github.com\\mystery4f\\pi-script-tool\\.llm-wiki\\wiki\\syntheses\\extension-surface-survey-for-pi-script-tool-pi-180.md",
+    "documents/canonical/syntheses/extension-surface-survey-for-pi-module-tools-pi-180.md": {
+      "sourcePath": "C:\\Users\\Administrator\\.pi\\agent\\git\\github.com\\mystery4f\\pi-module-tools\\.llm-wiki\\wiki\\syntheses\\extension-surface-survey-for-pi-module-tools-pi-180.md",
       "vaultId": "92c40dfd-fa4a-4487-9df9-777e80f6ca39",
-      "pageId": "syntheses/extension-surface-survey-for-pi-script-tool-pi-180",
-      "contentHash": "8bb181db9078956471d7df9266423d1db4b0fc0f3330f00ec493115bbd5978cf",
+      "pageId": "syntheses/extension-surface-survey-for-pi-module-tools-pi-180",
+      "contentHash": "e28d7b34d4b9b4a48d47a59d3e6b41f57f46fce4bb594f222cc382ccbfc02471",
       "role": "canonical",
       "type": "synthesis"
     }

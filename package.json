@@ -1,5 +1,5 @@
 {
-  "name": "pi-script-tool",
+  "name": "pi-module-tools",
   "version": "0.1.0",
   "description": "Turn .tool.ts modules in the scripts roots into pi tools, and ship the skill that teaches writing them.",
   "keywords": [
@@ -17,12 +17,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mystery4f/pi-script-tool.git"
+    "url": "git+https://github.com/mystery4f/pi-module-tools.git"
   },
   "bugs": {
-    "url": "https://github.com/mystery4f/pi-script-tool/issues"
+    "url": "https://github.com/mystery4f/pi-module-tools/issues"
   },
-  "homepage": "https://github.com/mystery4f/pi-script-tool#readme",
+  "homepage": "https://github.com/mystery4f/pi-module-tools#readme",
   "engines": {
     "node": ">=22.19.0"
   },

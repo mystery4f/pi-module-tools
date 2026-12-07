@@ -35,7 +35,7 @@ export default {
 ```
 
 Types for the editor come from this package's `dist/index.d.ts` through a JSDoc
-`@type {import("pi-script-tool").ToolModule}` comment, or a type-only import. Both
+`@type {import("pi-module-tools").ToolModule}` comment, or a type-only import. Both
 are erased before the module runs, so neither is a runtime dependency.
 
 ## Rejected alternatives

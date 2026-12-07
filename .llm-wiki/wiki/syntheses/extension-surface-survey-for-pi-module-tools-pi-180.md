@@ -1,6 +1,6 @@
 ---
 type: synthesis
-title: Extension surface survey for pi-script-tool (pi 1.8.0)
+title: Extension surface survey for pi-module-tools (pi 1.8.0)
 created: 2026-12-07
 updated: 2026-12-07
 ---

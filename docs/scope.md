@@ -1,6 +1,6 @@
 # Scope
 
-`pi-script-tool` turns `.tool.ts` files in a scripts directory into tools the
+`pi-module-tools` turns `.tool.ts` files in a scripts directory into tools the
 model can call, and ships a skill that teaches the model to write them.
 
 The problem it solves: a shell script needs a hand-written tool wrapper before
