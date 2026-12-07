@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.tmp/
+# Local pi runtime state (background task logs, loop records)
+.pi/
+
+# The global excludes file ignores docs/ and AGENTS.md; this repo tracks both.
+!docs/
+!AGENTS.md
