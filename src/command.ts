@@ -8,8 +8,9 @@
 import type { ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 import type { Controller } from "./extension.js";
 import type { LoadReport, RefusedModule, Scope } from "./loader.js";
+import type { TypeConfigResult } from "./types-config.js";
 
-const USAGE = "usage: /module-tools [list|check|reload]";
+const USAGE = "usage: /module-tools [list|check|reload|types]";
 
 /** Run one subcommand and show its report. */
 export async function handleCommand(
@@ -27,9 +28,26 @@ export async function handleCommand(
     case "reload":
       ctx.ui.notify(formatReport(controller.rescan(), controller.roots()), "info");
       return;
+    case "types":
+      ctx.ui.notify(formatTypeConfigs(controller.ensureTypes()), "info");
+      return;
     default:
       ctx.ui.notify(`Unknown subcommand "${subcommand}". ${USAGE}`, "warning");
   }
+}
+
+/**
+ * One line per directory: what the tsconfig for the editor looks like now.
+ *
+ * @param results what `ensureTypes` found in each module-tools directory
+ */
+export function formatTypeConfigs(results: readonly TypeConfigResult[]): string {
+  const lines = ["module-tools: editor types"];
+  for (const result of results) {
+    lines.push(`  ${result.state.padEnd(7)} ${result.path}`);
+  }
+  lines.push(`  a directory that does not exist is left alone`);
+  return lines.join(String.fromCharCode(10));
 }
 
 /**

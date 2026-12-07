@@ -118,7 +118,7 @@ describe("/module-tools", () => {
     const { controller } = session();
     const lines: string[] = [];
     await handleCommand("nonsense", commandContext(lines), controller);
-    expect(lines.join("\n")).toContain("usage: /module-tools [list|check|reload]");
+    expect(lines.join("\n")).toContain("usage: /module-tools [list|check|reload|types]");
   });
 });
 

@@ -11,12 +11,14 @@
  * @author mystery4f <40482524+mystery4f@users.noreply.github.com>
  */
 
+import { fileURLToPath } from "node:url";
 import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-agent";
 import { createModuleImporter } from "./import-file.js";
 import { type LoadReport, loadModules } from "./loader.js";
 import type { Roots } from "./roots.js";
 import type { ToolModule } from "./tool-module.js";
 import { toToolResult } from "./tool-result.js";
+import { ensureTypeConfig, type TypeConfigResult } from "./types-config.js";
 
 /** Turns a module into the definition pi registers. */
 export function toolDefinitionOf(module: ToolModule): ToolDefinition {
@@ -49,6 +51,8 @@ export interface Controller {
   report(): LoadReport;
   /** Scan again, registering modules that were not registered yet. */
   rescan(roots?: Roots): LoadReport;
+  /** Give each module-tools directory an editor tsconfig when it has none. */
+  ensureTypes(): TypeConfigResult[];
 }
 
 /**
@@ -62,6 +66,7 @@ export function createController(
   pi: ExtensionAPI,
   initialRoots: Roots,
   importFile: (file: string) => unknown = createModuleImporter(import.meta.filename),
+  contractPath: string = fileURLToPath(new URL("./tool-module.ts", import.meta.url)),
 ): Controller {
   const registered = new Set<string>();
   let roots = initialRoots;
@@ -85,7 +90,15 @@ export function createController(
     return next;
   };
 
-  return { roots: () => roots, report: () => report, rescan };
+  const ensureTypes = (): TypeConfigResult[] => {
+    const current = roots;
+    return [
+      ensureTypeConfig(current.globalDir, contractPath),
+      ensureTypeConfig(current.projectDir, contractPath),
+    ];
+  };
+
+  return { roots: () => roots, report: () => report, rescan, ensureTypes };
 }
 
 /**

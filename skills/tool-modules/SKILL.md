@@ -70,7 +70,9 @@ no pi API.
 
 `/module-tools list` — every candidate, with the file and the reason when it was
 skipped, replaced, or refused. `/module-tools check` re-scans without restarting,
-which is what to run after editing a module.
+which is what to run after editing a module. `/module-tools types` writes the
+`tsconfig.json` that lets an editor resolve `pi-module-tools/types`; the plugin
+writes the same file on its own when a session starts.
 
 ## Result shapes
 

@@ -76,7 +76,13 @@ template and a worked example.
 /module-tools list      every candidate: loaded, replaced, or skipped with its reason
 /module-tools check     re-scan without restarting
 /module-tools reload    same as check
+/module-tools types     write the editor tsconfig into each module-tools directory
 ```
+
+The editor resolves `pi-module-tools/types` through a `tsconfig.json` the plugin
+writes into each module-tools directory on the first session that finds one — a
+directory with its own file keeps it untouched, and a directory that does not
+exist is left alone.
 
 A module that fails validation is skipped by file and field; the others still
 load. A session with one broken module is a session with one tool fewer, not a

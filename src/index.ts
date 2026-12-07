@@ -9,6 +9,8 @@ import { defaultRoots } from "./roots.js";
  *
  * The command is registered now; the scan waits for `session_start`, where pi
  * can answer what tools already exist and the session's own directory is known.
+ * The same hook gives each module-tools directory its editor tsconfig, so the
+ * `pi-module-tools/types` import in a module resolves in an editor.
  *
  * @author mystery4f <40482524+mystery4f@users.noreply.github.com>
  */
@@ -27,5 +29,6 @@ export default function extension(pi: ExtensionAPI): void {
 
   pi.on("session_start", (_event, ctx) => {
     controller.rescan(defaultRoots(ctx.cwd));
+    controller.ensureTypes();
   });
 }
