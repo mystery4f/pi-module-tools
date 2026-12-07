@@ -11,14 +11,15 @@ the same tool name:
 - what happens when project and global scope disagree
 - what happens when one candidate is broken
 
-The global script root already holds shell helpers (`kf-junit.sh`,
-`apifox-export-oas.sh`, a `lib/` of `.mjs`). A scanner that takes every `.ts`
-there loads a helper module that was never meant to be a tool, and a scanner that
-throws on the first bad file turns one typo into a session with no tools at all.
+The modules root holds nothing but tool modules, so the suffix is not load-bearing
+for the default layout. It is the rule that survives hand editing: a file named
+`*.tool.ts` states what it is, and a `.ts` helper dropped in for some other reason
+stays out of the tool list. Separately, a scanner that throws on the first bad
+file turns one typo into a session with no tools at all.
 
 ## Decision
 
-Candidates are files matching `**/*.tool.ts` under each script root, recursively.
+Candidates are files matching `**/*.tool.ts` under each modules root, recursively.
 Nothing else in those directories is read.
 
 Precedence, in order:
@@ -31,7 +32,7 @@ Precedence, in order:
   wins, with one notice naming both files.
 
 A module that fails validation is skipped with its reason; the scan continues and
-every other module still registers. `/script-tools check` re-runs the scan and
+every other module still registers. `/module-tools check` re-runs the scan and
 reports per file: loaded, replaced, or skipped and why.
 
 ## Rejected alternatives
@@ -50,7 +51,7 @@ reports per file: loaded, replaced, or skipped and why.
 
 - The suffix is the only thing separating tool modules from shell helpers in a
   shared directory. Renaming the suffix is a breaking change for every user.
-- `/script-tools list` must distinguish three states per candidate — loaded,
+- `/module-tools list` must distinguish three states per candidate — loaded,
   replaced, skipped — or the precedence rules are invisible until they bite.
 - Deferred: a per-module enable/disable switch. Skipping is decided by the file,
   not by config, until someone needs to silence one module without deleting it.

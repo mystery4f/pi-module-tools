@@ -1,11 +1,11 @@
 # Scope
 
-`pi-module-tools` turns `.tool.ts` files in a scripts directory into tools the
+`pi-module-tools` turns `.tool.ts` files in a modules root into tools the
 model can call, and ships a skill that teaches the model to write them.
 
 The problem it solves: a shell script needs a hand-written tool wrapper before
 the model can use it, and the wrapper drifts from the script. Here the script is
-the wrapper. Drop a file in the scripts root, the next session has the tool.
+the wrapper. Drop a file in the modules root, the next session has the tool.
 
 ## The contract
 
@@ -37,10 +37,10 @@ the tool result unchanged.
 
 | Item | Why it earns the first release |
 |---|---|
-| Scan both script roots for `**/*.tool.ts` | This is the whole product: file in, tool out |
+| Scan both modules roots for `**/*.tool.ts` | This is the whole product: file in, tool out |
 | Validate and skip bad modules, reporting file and field | A scanner that dies on one typo is unusable |
 | Project over global on a name collision, with a notice | Two roots only make sense with a stated rule |
-| `/script-tools` command: `list`, `check`, `reload` | The only way to see what loaded without restarting |
+| `/module-tools` command: `list`, `check`, `reload` | The only way to see what loaded without restarting |
 | A skill with the contract, a template, and one worked example | The plugin's stated purpose is that the model writes the modules |
 | README with the two paths and one complete module | Install instructions are part of the product |
 
@@ -61,14 +61,14 @@ the tool result unchanged.
 | Shell helper wrapping via a sidecar declaration | Three or more existing `.sh` files need wrapping, and the contract is written |
 | A watchdog around `execute` | A real hang is reported |
 | `outputSchema` / `structuredContent` for codemode interop | A module needs to be called from a `codemode` script |
-| Watching the script roots | Users report the reload cost as a problem in practice |
+| Watching the modules roots | Users report the reload cost as a problem in practice |
 
 ## Acceptance lines
 
 Each line is behaviour plus the proof that proves it. Phase 6 verifies these and
 nothing else.
 
-- A valid module in the global script root appears as a callable tool in a new
+- A valid module in the global modules root appears as a callable tool in a new
   session — `test/integration/session.test.ts`
 - A project module with a global module's name is the one that registers, and the
   notice names both files — `test/integration/scope.test.ts`
@@ -77,9 +77,9 @@ nothing else.
 - Two modules in one scope with one name are both skipped — `test/unit/loader.test.ts`
 - A module naming a built-in tool is skipped, never registered over it —
   `test/unit/loader.test.ts`
-- `/script-tools list` shows every candidate as loaded, replaced, or skipped with
+- `/module-tools list` shows every candidate as loaded, replaced, or skipped with
   its reason — `test/integration/command.test.ts`
-- `/script-tools check` picks up a module added after session start without a
+- `/module-tools check` picks up a module added after session start without a
   restart — `test/integration/command.test.ts`
 - `execute` returning a string, a plain object, and a `ToolResult` produce the
   three documented result shapes — `test/integration/execute.test.ts`
@@ -97,7 +97,7 @@ see.
   refuse duplicates. Blocked by `#2`.
 - `#4` Project scope: second root, project-over-global precedence, rescan when the
   session's directory changes. Blocked by `#3`.
-- `#5` `/script-tools list` and `check`. Blocked by `#3`.
+- `#5` `/module-tools list` and `check`. Blocked by `#3`.
 - `#6` The skill, its template, and the worked example, discovered from the
   package. Blocked by `#2`.
 - `#7` Return-value contract: object serialisation and `ToolResult` pass-through.

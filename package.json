@@ -1,7 +1,7 @@
 {
   "name": "pi-module-tools",
   "version": "0.1.0",
-  "description": "Turn .tool.ts modules in the scripts roots into pi tools, and ship the skill that teaches writing them.",
+  "description": "Turn .tool.ts modules dropped in a modules root into pi tools, and ship the skill that teaches writing them.",
   "keywords": [
     "pi-package",
     "pi-extension",

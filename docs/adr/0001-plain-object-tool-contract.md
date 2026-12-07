@@ -4,8 +4,8 @@ Status: accepted, 2026-12-07
 
 ## Context
 
-Tool modules live in `~/.pi/agent/scripts/` and in a project's
-`.pi/agent/scripts/`. A project may be any language, with no `node_modules` of
+Tool modules live in `~/.pi/agent/modules/` and in a project's `.pi/modules/`. A
+project may be any language, with no `node_modules` of
 its own and no relation to this plugin's package. Whatever a module imports, the
 loader has to resolve in that project's directory tree; anything that cannot be
 resolved fails at import time, before a single field is validated.
@@ -49,7 +49,7 @@ are erased before the module runs, so neither is a runtime dependency.
   string".
 - **Export a factory that receives injected helpers.** Solves resolution but
   turns a data definition into a call convention: every tool is a closure, there
-  is no serialisable description to inspect, and `/script-tools list` can no
+  is no serialisable description to inspect, and `/module-tools list` can no
   longer show what a module declares without running it.
 
 ## Consequences

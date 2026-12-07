@@ -10,32 +10,31 @@ A TypeScript file whose name ends in `.tool.ts` and whose default export is a
 [Tool definition](#tool-definition). It is the only kind of file the plugin
 loads.
 
-_Not_: "script", "tool script", "plugin script". The scan root also holds shell
-helpers, and calling both "script" is how a review starts arguing about the
-wrong file.
+_Not_: "script", "tool script", "plugin script". Shell helpers live in their own
+directory, so "script" here never has to mean two things.
 
 ## Shell helper
 
 A `.sh` / `.ps1` file that a person or a skill runs by hand. The plugin never
 loads one. Wrapping shell helpers is a deferred feature, not a tool module.
 
-## Script root
+## Modules root
 
 A directory scanned for tool modules. Two exist, one per
 [scope](#global-scope--project-scope):
 
-- global script root — `~/.pi/agent/scripts/`
-- project script root — `<project>/.pi/agent/scripts/`
+- global modules root — `~/.pi/agent/modules/`
+- project modules root — `<project>/.pi/modules/`
 
 The plugin scans recursively; every file matching `**/*.tool.ts` under a root is
 a candidate.
 
-_Not_: "tools directory" (that suggests one exact folder) or "scripts dir" (the
-same ambiguity as above).
+_Not_: "tools directory" (that names the output, not the files) or "scripts dir"
+(shell helpers stay in `scripts/`, which this plugin never reads).
 
 ## Global scope / Project scope
 
-Which script root a tool module came from. Project scope is the current working
+Which modules root a tool module came from. Project scope is the current working
 directory's root, so it changes when the session changes directory.
 
 ## Tool definition
@@ -79,6 +78,6 @@ The rule deciding which module wins when two declare the same name:
 
 ## Check
 
-Re-scan every script root, validate each candidate, register the good ones, and
+Re-scan every modules root, validate each candidate, register the good ones, and
 report per file what was loaded and what was skipped with its reason. The
-`/script-tools check` command runs it without a restart.
+`/module-tools check` command runs it without a restart.
