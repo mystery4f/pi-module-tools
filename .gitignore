@@ -4,6 +4,11 @@ dist/
 # Local pi runtime state (background task logs, loop records)
 .pi/
 
-# The global excludes file ignores docs/ and AGENTS.md; this repo tracks both.
+# The global excludes file ignores docs/, AGENTS.md, GLOSSARY.md and
+# package-lock.json; this repo tracks all four, so each is re-included here
+# rather than by editing the machine's global file. CI runs `npm ci`, which
+# fails without the lockfile, so that one is not optional.
 !docs/
 !AGENTS.md
+!GLOSSARY.md
+!package-lock.json
