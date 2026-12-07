@@ -91,15 +91,15 @@ nothing else.
 Tracer bullets, in dependency order. Each one ends with something a person can
 see.
 
-- `#1` Scan the global root and register one echo module; calling it returns its
+- `#2` Scan the global root and register one echo module; calling it returns its
   text. First vertical slice, no project scope, no command.
-- `#2` The decode boundary: validate, skip with a reason, refuse foreign names,
-  refuse duplicates. Blocked by `#1`.
-- `#3` Project scope: second root, project-over-global precedence, rescan when the
-  session's directory changes. Blocked by `#2`.
-- `#4` `/script-tools list` and `check`. Blocked by `#2`.
-- `#5` The skill, its template, and the worked example, discovered from the
-  package. Blocked by `#1`.
-- `#6` Return-value contract: object serialisation and `ToolResult` pass-through.
-  Blocked by `#1`.
-- `#7` README and install notes. Blocked by `#3`, `#4`, `#5`, `#6`.
+- `#3` The decode boundary: validate, skip with a reason, refuse foreign names,
+  refuse duplicates. Blocked by `#2`.
+- `#4` Project scope: second root, project-over-global precedence, rescan when the
+  session's directory changes. Blocked by `#3`.
+- `#5` `/script-tools list` and `check`. Blocked by `#3`.
+- `#6` The skill, its template, and the worked example, discovered from the
+  package. Blocked by `#2`.
+- `#7` Return-value contract: object serialisation and `ToolResult` pass-through.
+  Blocked by `#2`.
+- `#8` README and install notes. Blocked by `#4`, `#5`, `#6`, `#7`.
