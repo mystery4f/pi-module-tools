@@ -6,7 +6,9 @@ registration, no build step.
 
 ```ts
 // ~/.pi/agent/module-tools/echo_text.tool.ts
-export default {
+import type { ToolModule } from "pi-module-tools/types";
+
+const tool: ToolModule = {
   name: "echo_text",
   description: "Echo the given text back unchanged.",
   parameters: {
@@ -18,7 +20,12 @@ export default {
     return String(args.text);
   },
 };
+
+export default tool;
 ```
+
+The type import is erased before the module runs, so the file still loads in a
+project with no `node_modules`.
 
 ## Install
 
@@ -54,9 +61,11 @@ The file default-exports one plain object:
 
 `context` is `{ cwd, signal, toolCallId }`. A module gets no pi API.
 
-Modules import nothing: they have to run in a project with no `node_modules`.
-Node strips the types itself, so annotations and `import type` are fine, while
-`enum`, `namespace` and decorators are not.
+A module imports nothing at runtime: it has to run in a project with no
+`node_modules`, where a value import throws at load. Types are free — Node strips
+them before resolving anything — so the contract ships as
+`pi-module-tools/types` and an editor checks every field. `enum`, `namespace` and
+decorators are errors: Node strips types, it does not transform them.
 
 The bundled `tool-modules` skill carries the same contract for the model, with a
 template and a worked example.

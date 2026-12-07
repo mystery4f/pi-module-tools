@@ -1,9 +1,10 @@
 /**
  * The contract a `.tool.ts` module implements.
  *
- * A module is a plain object with no imports, so it loads in a project that has
- * no `node_modules`. The types below are for the editor only: they are erased
- * before the module runs, and the loader validates the same fields again at
+ * A module imports nothing at runtime, so it loads in a project that has no
+ * `node_modules`. The types below are for the editor only — import them with
+ * `import type { ToolModule } from "pi-module-tools/types"` and Node erases the
+ * line before resolving anything. The loader validates the same fields again at
  * load time, where a type cannot help.
  *
  * @example

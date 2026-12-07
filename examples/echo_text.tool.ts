@@ -6,7 +6,9 @@
  * and it becomes a tool in the next session.
  */
 
-export default {
+import type { ToolModule } from "pi-module-tools/types";
+
+const tool: ToolModule = {
   name: "echo_text",
   description: "Echo the given text back unchanged. Useful for checking that tool modules load.",
   parameters: {
@@ -14,7 +16,9 @@ export default {
     properties: { text: { type: "string", description: "Text to echo." } },
     required: ["text"],
   },
-  execute(args: Record<string, unknown>) {
+  execute(args) {
     return String(args.text);
   },
 };
+
+export default tool;

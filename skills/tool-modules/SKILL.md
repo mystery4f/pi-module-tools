@@ -41,9 +41,24 @@ no pi API.
 
 ## Rules that make a module load
 
-- **No imports.** The file must run in a project with no `node_modules`. Node
-  itself only strips types away, so: type annotations and `import type` are fine,
-  `enum`, `namespace`, decorators and parameter properties are not.
+- **Type imports only.** A module runs in a project that may have no
+  `node_modules`, so a value import fails at load. A type import costs nothing:
+  Node erases it before resolving anything. Write the module against the shipped
+  interface and the editor checks every field:
+
+  ```ts
+  import type { ToolModule } from "pi-module-tools/types";
+
+  const tool: ToolModule = { /* ... */ };
+  export default tool;
+  ```
+
+  The type resolves from an editor or `tsc` once the package is reachable — the
+  plugin's own install tree for a global module, or `npm i -D pi-module-tools`
+  (or a `paths` entry) for a project one. Resolving it is an authoring concern:
+  the module loads with or without it.
+- **Plain TypeScript only.** Node strips types away and nothing transforms them, so
+  `enum`, `namespace`, decorators and parameter properties are all errors.
 - **The file name is not the tool name.** The `name` field is what the model
   calls; the file name only orders the scan.
 - **Never take a name that exists.** A module declaring `bash`, or a name another
