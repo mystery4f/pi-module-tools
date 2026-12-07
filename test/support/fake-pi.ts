@@ -42,6 +42,14 @@ export class FakePi {
     this.tools.set(tool.name, tool);
   }
 
+  /** Tools pi or another plugin registered before this extension loaded. */
+  readonly foreignTools: Array<{ name: string }> = [];
+
+  /** Everything registered, this extension's tools included — what pi reports. */
+  getAllTools(): unknown[] {
+    return [...this.foreignTools, ...[...this.tools.values()]];
+  }
+
   registerCommand(name: string, options: RegisteredCommand): void {
     this.commands.set(name, options);
   }

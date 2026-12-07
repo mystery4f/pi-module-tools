@@ -1,0 +1,69 @@
+---
+name: tool-modules
+description: Write a pi tool as a TypeScript file — the contract, both module-tools directories, the naming rule, and how to check that it loaded. Use when the user asks for a new tool, a reusable helper the model should call, or when a `.tool.ts` module is skipped and needs fixing.
+---
+
+# Tool modules
+
+A tool module is one `.tool.ts` file in a module-tools directory. Drop the file,
+the next session has the tool. No wrapper, no registration, no build step.
+
+## Where the file goes
+
+- Global, every project — `~/.pi/agent/module-tools/<name>.tool.ts`
+- This project only — `<project>/.pi/module-tools/<name>.tool.ts`
+
+A project module wins when both declare the same tool name. Nothing else is
+shared: the two directories are read separately and the report names both files.
+
+## The contract
+
+The file default-exports one plain object:
+
+```ts
+export default {
+  name: "read_changelog",        // ^[a-z][a-z0-9_]*$ — the name the model calls
+  description: "",               // what it does and when to call it; required
+  parameters: {                  // JSON Schema; omit it when the tool takes nothing
+    type: "object",
+    properties: { path: { type: "string", description: "Directory to read." } },
+    required: ["path"],
+  },
+  execute(args, context) {},     // returns a string, an object, or a tool result
+};
+```
+
+Optional fields: `label` (display name in the UI), `promptSnippet` (one line in
+the system prompt's tool list).
+
+`context` carries `cwd`, `signal` and `toolCallId`. Nothing else — a module gets
+no pi API.
+
+## Rules that make a module load
+
+- **No imports.** The file must run in a project with no `node_modules`. Node
+  itself only strips types away, so: type annotations and `import type` are fine,
+  `enum`, `namespace`, decorators and parameter properties are not.
+- **The file name is not the tool name.** The `name` field is what the model
+  calls; the file name only orders the scan.
+- **Never take a name that exists.** A module declaring `bash`, or a name another
+  plugin registered, is skipped with a reason. The plugin does not shadow tools.
+- **A bad module never breaks the session.** It is skipped by name and field, and
+  the other modules still load.
+
+## Check what loaded
+
+`/module-tools list` — every candidate, with the file and the reason when it was
+skipped, replaced, or refused. `/module-tools check` re-scans without restarting,
+which is what to run after editing a module.
+
+## Result shapes
+
+| `execute` returns | The model sees |
+|---|---|
+| a string | that text |
+| an object | the object as JSON |
+| `{ content: [...], details: ... }` | that tool result, unchanged |
+| throwing | an error result with the message |
+
+See `template.tool.ts` next to this file for a copyable starting point.
